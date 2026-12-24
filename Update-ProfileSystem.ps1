@@ -116,7 +116,7 @@ function Invoke-ProfileSystemUpdate {
 
     try {
         $now = [datetime]::UtcNow
-        $inVSCode = ($null -ne (Get-Variable -Name psEditor -ValueOnly -ErrorAction SilentlyContinue)) -or $env:TERM_PROGRAM -eq 'vscode'
+        $inVSCode = ($null -ne (Get-Variable -Name psEditor -ValueOnly -ErrorAction Ignore)) -or $env:TERM_PROGRAM -eq 'vscode'
         $reason = Get-ProfileUpdateSkipReason -InstallPath $InstallPath -IntervalHours $IntervalHours -NowUtc $now -Force:$Force -InVSCode:$inVSCode
         if ($reason) {
             if ($Force) { Write-Host "Profile system: not updating ($reason)." -ForegroundColor Yellow }
