@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-24
+
 ### Fixed
 
 - Stopped the update check adding a hidden "Cannot find a variable with the name 'psEditor'" error to `$Error` on every shell start outside VS Code ([#29](https://github.com/J-MaFf/powershell-profile-system/issues/29)).
