@@ -58,6 +58,14 @@ Describe 'Update-ProfileSystem.ps1' {
         (Get-ProfileLastUpdateCheck -InstallPath $script:Install) | Should -BeGreaterThan ([datetime]::UtcNow.AddMinutes(-5))
     }
 
+    It 'Leaves no psEditor lookup error in $Error outside VS Code' {
+        $global:Error.Clear()
+
+        $null = Invoke-Loader -InstallPath $script:Install
+
+        @($global:Error | Where-Object { "$_" -like '*psEditor*' }).Count | Should -Be 0
+    }
+
     It 'Does not check again within the interval' {
         Set-LastCheck $script:Install ([datetime]::UtcNow.AddHours(-2))
 

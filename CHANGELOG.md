@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Stopped the update check adding a hidden "Cannot find a variable with the name 'psEditor'" error to `$Error` on every shell start outside VS Code ([#29](https://github.com/J-MaFf/powershell-profile-system/issues/29)).
+
 ### Added
 - Adopted beads (bd) for AI task tracking: Dolt-only sync, CLAUDE.md/AGENTS.md guidance, `bd prime` hooks ([#28](https://github.com/J-MaFf/powershell-profile-system/pull/28))
 
