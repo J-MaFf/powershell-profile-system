@@ -6,7 +6,7 @@ A PowerShell profile management system: a core profile (`PSProfile.ps1`) that lo
 
 ## Current State — 2026-12-24
 
-Working profile system; Windows CI validates every change on the self-hosted runner. Installs update from tagged releases instead of `git pull` on every start ([#13](https://github.com/J-MaFf/powershell-profile-system/issues/13), [#14](https://github.com/J-MaFf/powershell-profile-system/pull/14)); `v1.0.0` is the first release; `v1.0.1` moved the `Use-ServiceAccount` token reference into `PSPROFILE_OP_SERVICE_TOKEN_REF`; `v1.1.0` retires the 1Password mode-switching functions; `v1.1.1` stops the update check leaving a hidden `psEditor` error in `$Error`. Existing git-based installs keep pulling `main` until they are reinstalled with `Setup.ps1 -Force`.
+Working profile system; Windows CI validates every change on the self-hosted runner. Installs update from tagged releases instead of `git pull` on every start ([#13](https://github.com/J-MaFf/powershell-profile-system/issues/13), [#14](https://github.com/J-MaFf/powershell-profile-system/pull/14)); `v1.0.0` is the first release; `v1.0.1` moved the `Use-ServiceAccount` token reference into `PSPROFILE_OP_SERVICE_TOKEN_REF`; `v1.1.0` retires the 1Password mode-switching functions; `v1.1.1` stops the update check leaving a hidden `psEditor` error in `$Error`; `v1.1.2` keeps the profile silent when sshd runs a command, so SFTP and SCP work. Existing git-based installs keep pulling `main` until they are reinstalled with `Setup.ps1 -Force`.
 
 ### Components
 
