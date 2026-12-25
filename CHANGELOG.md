@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-24
+
 ### Fixed
 
 - Stopped the profile breaking SFTP and SCP when PowerShell is the OpenSSH default shell: when sshd runs a command, `PSProfile.ps1` loads the modules without printing to stdout, and the daily update check is skipped. Interactive SSH sessions and local shells keep their messages ([#33](https://github.com/J-MaFf/powershell-profile-system/issues/33)).
