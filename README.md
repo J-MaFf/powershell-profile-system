@@ -59,6 +59,7 @@ A `-Git` install is a clone you update yourself with `git pull`; it never update
 **Updates:**
 - **Console PowerShell**: checks for a new release at most once a day, and prints a line only when it updated something or the check failed
 - **VS Code**: Silent loading, no update check (no interference with extension)
+- **SFTP, SCP and `ssh host <command>`** (PowerShell as the OpenSSH default shell): Silent loading, no update check, since any output would break the transfer
 - **Manual check**: `& ~/.config/powershell-profile/Update-ProfileSystem.ps1 -Force`
 
 ## 📚 Available Functions
@@ -218,7 +219,7 @@ If you're upgrading from an older gist-based profile system:
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Test thoroughly in both console and VS Code (`Invoke-Pester tests` covers the update check)
+4. Test thoroughly in both console and VS Code (`Invoke-Pester tests` covers the update check and the profile output)
 5. Submit a pull request
 
 ## 📝 Architecture Benefits

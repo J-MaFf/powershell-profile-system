@@ -11,6 +11,8 @@
       - when the last check was less than -IntervalHours ago (the time is kept in
         .update-state.json in the install folder);
       - in VS Code, to keep its terminal fast;
+      - when sshd runs a command (SFTP, SCP, "ssh host <command>"), where output breaks a file
+        transfer;
       - when PSPROFILE_NO_UPDATE is set;
       - in a git clone (Setup.ps1 -Git): update that with git pull.
 
@@ -26,7 +28,7 @@
 .PARAMETER TimeoutSec
     Time limit of each web request, so a slow network delays the shell only so much.
 .PARAMETER Force
-    Check now, even within the interval or in VS Code, and say what happened.
+    Check now, even within the interval, in VS Code or in a command run by sshd, and say what happened.
 .EXAMPLE
     & "$env:USERPROFILE\.config\powershell-profile\Update-ProfileSystem.ps1" -Force
 #>
@@ -45,6 +47,18 @@ param (
 
 <#
 .SYNOPSIS
+    Whether sshd started this shell to run a command: SFTP, SCP and "ssh host <command>" all run as
+    "<shell> -c <command>", while an interactive SSH session has no -c. PSProfile.ps1 has its
+    own copy of this check, since $PROFILE runs this file in its own scope.
+#>
+function Test-SshCommandSession {
+    param ([string[]]$CommandLine = [Environment]::GetCommandLineArgs())
+
+    return [bool]($env:SSH_CONNECTION -and ($CommandLine -match '^[-/]c(ommand)?$'))
+}
+
+<#
+.SYNOPSIS
     Why this run should not check for an update, or $null when it should.
 #>
 function Get-ProfileUpdateSkipReason {
@@ -53,13 +67,15 @@ function Get-ProfileUpdateSkipReason {
         [Parameter(Mandatory = $true)][double]$IntervalHours,
         [Parameter(Mandatory = $true)][datetime]$NowUtc,
         [switch]$Force,
-        [switch]$InVSCode
+        [switch]$InVSCode,
+        [switch]$InSshCommand
     )
 
     if ($env:PSPROFILE_NO_UPDATE) { return 'PSPROFILE_NO_UPDATE is set' }
     if (Test-Path -LiteralPath (Join-Path $InstallPath '.git')) { return 'it is a git clone; update it with git pull' }
     if ($Force) { return $null }
     if ($InVSCode) { return 'in VS Code' }
+    if ($InSshCommand) { return 'sshd is running a command' }
     $last = Get-ProfileLastUpdateCheck -InstallPath $InstallPath
     if ($last -and ($NowUtc - $last).TotalHours -lt $IntervalHours -and $last -le $NowUtc) {
         return 'checked less than the interval ago'
@@ -117,7 +133,7 @@ function Invoke-ProfileSystemUpdate {
     try {
         $now = [datetime]::UtcNow
         $inVSCode = ($null -ne (Get-Variable -Name psEditor -ValueOnly -ErrorAction Ignore)) -or $env:TERM_PROGRAM -eq 'vscode'
-        $reason = Get-ProfileUpdateSkipReason -InstallPath $InstallPath -IntervalHours $IntervalHours -NowUtc $now -Force:$Force -InVSCode:$inVSCode
+        $reason = Get-ProfileUpdateSkipReason -InstallPath $InstallPath -IntervalHours $IntervalHours -NowUtc $now -Force:$Force -InVSCode:$inVSCode -InSshCommand:(Test-SshCommandSession)
         if ($reason) {
             if ($Force) { Write-Host "Profile system: not updating ($reason)." -ForegroundColor Yellow }
             return
