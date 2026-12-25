@@ -4,9 +4,9 @@
 
 A PowerShell profile management system: a core profile (`PSProfile.ps1`) that loads two utility modules (ActiveDirectoryUtils, PersonalUtils), and a `Setup.ps1` installer that wires the profile into `$PROFILE` on a new machine. Installs update themselves from tagged GitHub releases, checked file by file against a SHA-256 manifest, through J-MaFf/release-kit's shared updater.
 
-## Current State — 2026-11-12
+## Current State — 2026-12-24
 
-Working profile system; Windows CI validates every change on the self-hosted runner. Installs update from tagged releases instead of `git pull` on every start ([#13](https://github.com/J-MaFf/powershell-profile-system/issues/13), [#14](https://github.com/J-MaFf/powershell-profile-system/pull/14)); `v1.0.0` is the first release; `v1.0.1` moved the `Use-ServiceAccount` token reference into `PSPROFILE_OP_SERVICE_TOKEN_REF`; `v1.1.0` retires the 1Password mode-switching functions. Existing git-based installs keep pulling `main` until they are reinstalled with `Setup.ps1 -Force`.
+Working profile system; Windows CI validates every change on the self-hosted runner. Installs update from tagged releases instead of `git pull` on every start ([#13](https://github.com/J-MaFf/powershell-profile-system/issues/13), [#14](https://github.com/J-MaFf/powershell-profile-system/pull/14)); `v1.0.0` is the first release; `v1.0.1` moved the `Use-ServiceAccount` token reference into `PSPROFILE_OP_SERVICE_TOKEN_REF`; `v1.1.0` retires the 1Password mode-switching functions; `v1.1.1` stops the update check leaving a hidden `psEditor` error in `$Error`. Existing git-based installs keep pulling `main` until they are reinstalled with `Setup.ps1 -Force`.
 
 ### Components
 
@@ -32,6 +32,7 @@ Working profile system; Windows CI validates every change on the self-hosted run
 | [#13](https://github.com/J-MaFf/powershell-profile-system/issues/13) | Update from attested releases instead of git pull on every start | [#14](https://github.com/J-MaFf/powershell-profile-system/pull/14) |
 | [#16](https://github.com/J-MaFf/powershell-profile-system/issues/16) | Remove the hard-coded 1Password item ID from `PSProfile.ps1` (now `PSPROFILE_OP_SERVICE_TOKEN_REF`) | [#21](https://github.com/J-MaFf/powershell-profile-system/pull/21) |
 | [#24](https://github.com/J-MaFf/powershell-profile-system/issues/24) | Retire `Use-ServiceAccount`, `Use-RegularAccount`, `Get-1PasswordMode` and `PSPROFILE_OP_SERVICE_TOKEN_REF` (replaced by `op-secret`) | [#25](https://github.com/J-MaFf/powershell-profile-system/pull/25) |
+| [#29](https://github.com/J-MaFf/powershell-profile-system/issues/29) | Update check left a hidden `psEditor` error on every shell start | [#30](https://github.com/J-MaFf/powershell-profile-system/pull/30) |
 
 ### Open Issues
 
